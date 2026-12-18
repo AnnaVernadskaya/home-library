@@ -1,5 +1,13 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useBooksStore } from '@/stores/books'
+import ErrorBanner from '@/components/ErrorBanner.vue'
+
+const booksStore = useBooksStore()
+
+onMounted(() => {
+  booksStore.loadBooks()
+})
 
 const menuOpen = ref(false)
 </script>
@@ -41,6 +49,10 @@ const menuOpen = ref(false)
     </q-drawer>
 
     <q-page-container>
+      <div v-if="booksStore.error" class="q-pa-md">
+        <ErrorBanner :message="booksStore.error" @retry="booksStore.loadBooks()" />
+      </div>
+
       <router-view />
     </q-page-container>
   </q-layout>
