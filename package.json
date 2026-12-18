@@ -19,7 +19,8 @@
     "lint:check": "oxfmt --check && oxlint",
     "dev": "quasar dev",
     "build": "quasar build",
-    "postinstall": "quasar prepare --silent"
+    "postinstall": "quasar prepare --silent",
+    "api": "json-server --watch db.json --port 3000"
   },
   "dependencies": {
     "@quasar/extras": "^2.1.0",
