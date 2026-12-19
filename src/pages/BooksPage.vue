@@ -4,10 +4,30 @@ import { storeToRefs } from 'pinia'
 import { useBooksStore } from '@/stores/books'
 import BookStatusBadge from '@/components/BookStatusBadge.vue'
 import { useConfirmDelete } from '@/composables/useConfirmDelete'
+import { useQuasar } from 'quasar'
+import BookDialog from '@/components/BookDialog.vue'
 
 const booksStore = useBooksStore()
 const { books, loading, saving } = storeToRefs(booksStore)
 const { confirmDelete } = useConfirmDelete()
+
+const $q = useQuasar()
+
+const dialogOpen = ref(false)
+
+function openAddDialog() {
+  dialogOpen.value = true
+}
+
+async function saveBook(book) {
+  try {
+    await booksStore.addBook(book)
+    dialogOpen.value = false
+    $q.notify({ type: 'positive', message: `Книга «${book.title}» добавлена` })
+  } catch {
+    $q.notify({ type: 'negative', message: 'Не удалось сохранить книгу. Попробуйте ещё раз.' })
+  }
+}
 
 const columns = [
   { name: 'title', label: 'Название', field: 'title', align: 'left', sortable: true },
@@ -40,11 +60,21 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
       bordered
     >
       <template #top-right>
-        <q-input v-model="search" dense outlined debounce="300" placeholder="Поиск">
-          <template #append>
-            <q-icon name="search" />
-          </template>
-        </q-input>
+        <div class="row q-gutter-sm">
+          <q-input v-model="search" dense outlined debounce="300" placeholder="Поиск">
+            <template #append>
+              <q-icon name="search" />
+            </template>
+          </q-input>
+          <q-btn
+            color="primary"
+            icon="add"
+            label="Добавить"
+            no-caps
+            :disable="saving"
+            @click="openAddDialog"
+          />
+        </div>
       </template>
 
       <template #body-cell-status="props">
@@ -76,5 +106,6 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
         </q-td>
       </template>
     </q-table>
+    <BookDialog v-model="dialogOpen" :saving="saving" @save="saveBook" />
   </q-page>
 </template>
