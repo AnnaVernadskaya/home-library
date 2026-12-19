@@ -14,16 +14,28 @@ const { confirmDelete } = useConfirmDelete()
 const $q = useQuasar()
 
 const dialogOpen = ref(false)
+const editingBook = ref(null)
 
 function openAddDialog() {
+  editingBook.value = null
+  dialogOpen.value = true
+}
+
+function openEditDialog(book) {
+  editingBook.value = book
   dialogOpen.value = true
 }
 
 async function saveBook(book) {
   try {
-    await booksStore.addBook(book)
+    if (editingBook.value) {
+      await booksStore.updateBook(editingBook.value.id, book)
+      $q.notify({ type: 'positive', message: `Книга «${book.title}» изменена` })
+    } else {
+      await booksStore.addBook(book)
+      $q.notify({ type: 'positive', message: `Книга «${book.title}» добавлена` })
+    }
     dialogOpen.value = false
-    $q.notify({ type: 'positive', message: `Книга «${book.title}» добавлена` })
   } catch {
     $q.notify({ type: 'negative', message: 'Не удалось сохранить книгу. Попробуйте ещё раз.' })
   }
@@ -97,6 +109,16 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
             flat
             round
             dense
+            color="primary"
+            icon="edit"
+            aria-label="Изменить"
+            :disable="saving"
+            @click="openEditDialog(props.row)"
+          />
+          <q-btn
+            flat
+            round
+            dense
             color="negative"
             icon="delete"
             aria-label="Удалить"
@@ -106,6 +128,11 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
         </q-td>
       </template>
     </q-table>
-    <BookDialog v-model="dialogOpen" :saving="saving" @save="saveBook" />
-  </q-page>
+    <BookDialog
+      v-model="dialogOpen"
+      :book="editingBook"
+      :saving="saving"
+      @save="saveBook"
+    />
+</q-page>
 </template>

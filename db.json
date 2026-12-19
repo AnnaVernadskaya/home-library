@@ -6,7 +6,8 @@
       "author": "Фёдор Достоевский",
       "genre": "Роман",
       "year": 1866,
-      "status": "read"
+      "status": "read",
+      "readDate": "2024-03-15"
     },
     {
       "id": 2,
@@ -14,7 +15,8 @@
       "author": "Михаил Булгаков",
       "genre": "Роман",
       "year": 1967,
-      "status": "read"
+      "status": "read",
+      "readDate": "2024-07-02"
     },
     {
       "id": 3,
@@ -22,7 +24,7 @@
       "author": "Джейн Остин",
       "genre": "Роман",
       "year": 1813,
-      "status": "planned"
+      "status": "reading"
     },
     {
       "id": 4,
@@ -30,7 +32,8 @@
       "author": "Джордж Оруэлл",
       "genre": "Антиутопия",
       "year": 1949,
-      "status": "read"
+      "status": "read",
+      "readDate": "2025-01-20"
     },
     {
       "id": 5,
@@ -38,7 +41,8 @@
       "author": "Антуан де Сент-Экзюпери",
       "genre": "Философская сказка",
       "year": 1943,
-      "status": "read"
+      "status": "read",
+      "readDate": "2023-12-10"
     },
     {
       "id": 6,
@@ -62,7 +66,8 @@
       "author": "Александр Дюма",
       "genre": "Приключения",
       "year": 1844,
-      "status": "read"
+      "status": "read",
+      "readDate": "2025-08-05"
     },
     {
       "id": 9,
@@ -86,7 +91,7 @@
       "author": "Лев Толстой",
       "genre": "Роман",
       "year": 1877,
-      "status": "planned"
+      "status": "reading"
     },
     {
       "id": 12,
