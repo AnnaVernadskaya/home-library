@@ -4,7 +4,7 @@ import { booksApi } from "@/services/booksApi";
 
 export const useBooksStore = defineStore("books", () => {
   const books = ref([]);
-  const loading = ref(false);
+  const loading = ref(true);
   const saving = ref(false);
   const error = ref("");
 
