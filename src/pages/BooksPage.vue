@@ -3,9 +3,11 @@ import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useBooksStore } from '@/stores/books'
 import BookStatusBadge from '@/components/BookStatusBadge.vue'
+import { useConfirmDelete } from '@/composables/useConfirmDelete'
 
 const booksStore = useBooksStore()
-const { books, loading } = storeToRefs(booksStore)
+const { books, loading, saving } = storeToRefs(booksStore)
+const { confirmDelete } = useConfirmDelete()
 
 const columns = [
   { name: 'title', label: 'Название', field: 'title', align: 'left', sortable: true },
@@ -60,6 +62,16 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
             icon="visibility"
             aria-label="Подробнее"
             :to="{ name: 'book', params: { id: props.row.id } }"
+          />
+          <q-btn
+            flat
+            round
+            dense
+            color="negative"
+            icon="delete"
+            aria-label="Удалить"
+            :disable="saving"
+            @click="confirmDelete(props.row)"
           />
         </q-td>
       </template>
