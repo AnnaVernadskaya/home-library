@@ -18,6 +18,11 @@ const routes = [
         name: "book",
         component: () => import("@/pages/BookPage.vue"),
       },
+      {
+        path: "login",
+        name: "login",
+        component: () => import("@/pages/LoginPage.vue"),
+      },
     ],
   },
   {

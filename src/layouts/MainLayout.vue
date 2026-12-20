@@ -2,8 +2,18 @@
 import { ref, onMounted } from 'vue'
 import { useBooksStore } from '@/stores/books'
 import ErrorBanner from '@/components/ErrorBanner.vue'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
 const booksStore = useBooksStore()
+
+const authStore = useAuthStore()
+const router = useRouter()
+
+function logout() {
+  authStore.logout()
+  router.push({ name: 'login' })
+}
 
 onMounted(() => {
   booksStore.loadBooks()
@@ -27,6 +37,18 @@ const menuOpen = ref(false)
           <q-icon name="auto_stories" class="q-mr-sm" />
           Моя библиотека
         </q-toolbar-title>
+        <template v-if="authStore.isLoggedIn">
+          <div class="q-mr-sm gt-xs">{{ authStore.user.name }}</div>
+          <q-btn flat round icon="logout" aria-label="Выйти" @click="logout" />
+        </template>
+        <q-btn
+          v-else
+          flat
+          no-caps
+          icon="login"
+          label="Войти"
+          :to="{ name: 'login' }"
+        />
       </q-toolbar>
     </q-header>
 

@@ -245,5 +245,13 @@
       "year": 1939,
       "status": "planned"
     }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "reader",
+      "password": "library123",
+      "name": "Читатель"
+    }
   ]
 }
