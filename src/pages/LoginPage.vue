@@ -2,8 +2,10 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useRoute, useRouter } from 'vue-router'
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 
 const username = ref('')
@@ -16,7 +18,7 @@ async function onSubmit() {
   errorMessage.value = ''
   try {
     await authStore.login(username.value.trim(), password.value)
-    router.push({ name: 'home' })
+    router.push(route.query.redirect || { name: 'home' })
   } catch (error) {
     errorMessage.value = error.message
   } finally {

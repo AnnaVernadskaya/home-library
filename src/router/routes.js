@@ -7,16 +7,19 @@ const routes = [
         path: "",
         name: "home",
         component: () => import("@/pages/IndexPage.vue"),
+        meta: { requiresAuth: true },
       },
       {
         path: "books",
         name: "books",
         component: () => import("@/pages/BooksPage.vue"),
+        meta: { requiresAuth: true },
       },
       {
         path: "books/:id",
         name: "book",
         component: () => import("@/pages/BookPage.vue"),
+        meta: { requiresAuth: true },
       },
       {
         path: "login",

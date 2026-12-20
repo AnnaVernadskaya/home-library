@@ -129,7 +129,8 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
           />
         </q-td>
       </template>
-            <template #item="props">
+
+      <template #item="props">
         <div class="col-12 col-sm-6 q-pa-xs">
           <BookCard
             :book="props.row"
