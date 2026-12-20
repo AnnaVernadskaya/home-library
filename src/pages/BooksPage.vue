@@ -7,6 +7,7 @@ import { useConfirmDelete } from '@/composables/useConfirmDelete'
 import { useQuasar } from 'quasar'
 import BookDialog from '@/components/BookDialog.vue'
 import BookCard from '@/components/BookCard.vue'
+import catalogCat from '@/assets/catalog-cat.png'
 
 const booksStore = useBooksStore()
 const { books, loading, saving } = storeToRefs(booksStore)
@@ -48,7 +49,7 @@ const columns = [
   { name: 'genre', label: 'Жанр', field: 'genre', align: 'left', sortable: true, headerStyle: 'width: 16%' },
   { name: 'year', label: 'Год', field: 'year', align: 'center', sortable: true, headerStyle: 'width: 8%' },
   { name: 'status', label: 'Статус', field: 'status', align: 'center', headerStyle: 'width: 14%' },
-  { name: 'actions', label: '', field: 'actions', align: 'right', headerStyle: 'width: 120px' },
+  { name: 'actions', label: '', field: 'actions', align: 'right', headerStyle: 'width: 150px' },
 ]
 
 const search = ref('')
@@ -71,25 +72,16 @@ function toggleSortDirection() {
 
 <template>
   <q-page padding>
-    <h1 class="text-h4 q-mt-none">Каталог книг</h1>
+    <div class="row items-center q-col-gutter-md q-mb-lg">
+      <div class="col-12 col-md row items-center no-wrap">
+        <img :src="catalogCat" alt="" class="catalog-image gt-xs" />
+        <div>
+          <h1 class="page-title">Каталог книг</h1>
+          <div class="catalog-count">Книг в каталоге: {{ books.length }}</div>
+        </div>
+      </div>
 
-    <q-table
-      :rows="books"
-      :columns="columns"
-      row-key="id"
-      :loading="loading"
-      :grid="$q.screen.lt.md"
-      :filter="search"
-      v-model:pagination="pagination"
-      :rows-per-page-options="[10, 20, 0]"
-      no-data-label="Книг пока нет"
-      no-results-label="Ничего не найдено"
-      flat
-      bordered
-      table-style="table-layout: fixed"
-      wrap-cells
-    >
-      <template #top-right>
+      <div class="col-12 col-md-auto">
         <div class="row items-center q-gutter-sm">
           <q-input v-model="search" dense outlined debounce="300" placeholder="Поиск">
             <template #append>
@@ -124,12 +116,30 @@ function toggleSortDirection() {
             icon="add"
             label="Добавить"
             no-caps
+            unelevated
             :disable="saving"
             @click="openAddDialog"
           />
         </div>
-      </template>
+      </div>
+    </div>
 
+    <q-table
+      :rows="books"
+      :columns="columns"
+      row-key="id"
+      :loading="loading"
+      :grid="$q.screen.lt.md"
+      :filter="search"
+      v-model:pagination="pagination"
+      :rows-per-page-options="[10, 20, 0]"
+      no-data-label="Книг пока нет"
+      no-results-label="Ничего не найдено"
+      flat
+      bordered
+      table-style="table-layout: fixed"
+      wrap-cells
+    >
       <template #body-cell-status="props">
         <q-td :props="props">
           <BookStatusBadge :status="props.row.status" />
@@ -142,6 +152,7 @@ function toggleSortDirection() {
             flat
             round
             dense
+            color="brown-8"
             icon="visibility"
             aria-label="Подробнее"
             :to="{ name: 'book', params: { id: props.row.id } }"
@@ -189,3 +200,16 @@ function toggleSortDirection() {
     />
   </q-page>
 </template>
+
+<style scoped>
+.catalog-image {
+  width: 150px;
+  margin-right: 16px;
+}
+
+.catalog-count {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  color: #6F4E37;
+}
+</style>

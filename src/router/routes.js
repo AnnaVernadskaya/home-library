@@ -21,12 +21,12 @@ const routes = [
         component: () => import("@/pages/BookPage.vue"),
         meta: { requiresAuth: true },
       },
-      {
-        path: "login",
-        name: "login",
-        component: () => import("@/pages/LoginPage.vue"),
-      },
     ],
+  },
+  {
+    path: "/login",
+    name: "login",
+    component: () => import("@/pages/LoginPage.vue"),
   },
   {
     path: "/:catchAll(.*)*",

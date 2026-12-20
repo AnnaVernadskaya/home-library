@@ -1,15 +1,75 @@
 body {
-  background: #F5EFE6;
+  background: #F5EFE6 url('../assets/paper-texture.png');
+  color: #3E2723;
+}
+
+.page-title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
   color: #3E2723;
 }
 
 .q-card,
-.q-drawer,
 .q-table__container {
-  background: #E8DFD1;
+  background: #FBF8F2;
+  border-color: #DCCBB0;
+  border-radius: 16px;
+}
+
+.q-table__container {
+  overflow: hidden;
+}
+
+.q-table th {
+  font-size: 15px;
+  font-weight: 600;
+  background: #F1E9DC;
+}
+
+.q-btn--rectangle {
+  border-radius: 10px;
 }
 
 .library-header {
-  background: #6F4E37;
-  color: #F5EFE6;
+  background: #F5EFE6 url('../assets/paper-texture.png');
+  color: #3E2723;
+  border-bottom: 1px solid #C9A86A;
+}
+
+.library-drawer {
+  background:
+    linear-gradient(rgba(111, 78, 55, 0.12), rgba(111, 78, 55, 0.12)),
+    #EDE3D3 url('../assets/paper-texture.png');
+  border-right: 1px solid #DCCBB0;
+}
+
+.drawer-logo {
+  padding: 24px 16px;
+  text-align: center;
+  color: #4E3B2A;
+}
+
+.drawer-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+}
+
+.menu-item {
+  margin-bottom: 4px;
+  border-radius: 10px;
+  color: #3E2723;
+}
+
+.menu-item--active {
+  background: #E2DDB5;
+  font-weight: 600;
+}
+
+@media (max-width: 599px) {
+  .page-title {
+    font-size: 32px;
+  }
 }

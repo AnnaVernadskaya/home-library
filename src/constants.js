@@ -1,7 +1,7 @@
 export const BOOK_STATUSES = [
-  { value: "read", label: "Прочитана", color: "positive" },
-  { value: "reading", label: "Читаю", color: "warning" },
-  { value: "planned", label: "В планах", color: "grey-7" },
+  { value: "read", label: "Прочитана" },
+  { value: "reading", label: "Читаю" },
+  { value: "planned", label: "В планах" },
 ];
 
 export const GENRES = [

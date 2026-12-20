@@ -30,6 +30,7 @@ const emit = defineEmits(['edit', 'delete'])
         round
         dense
         icon="visibility"
+        color="brown-8"
         aria-label="Подробнее"
         :to="{ name: 'book', params: { id: book.id } }"
       />
