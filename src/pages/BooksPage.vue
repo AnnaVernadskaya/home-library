@@ -44,15 +44,29 @@ async function saveBook(book) {
 
 const columns = [
   { name: 'title', label: 'Название', field: 'title', align: 'left', sortable: true },
-  { name: 'author', label: 'Автор', field: 'author', align: 'left', sortable: true },
-  { name: 'genre', label: 'Жанр', field: 'genre', align: 'left', sortable: true },
-  { name: 'year', label: 'Год', field: 'year', align: 'center', sortable: true },
-  { name: 'status', label: 'Статус', field: 'status', align: 'center' },
-  { name: 'actions', label: '', field: 'actions', align: 'right' },
+  { name: 'author', label: 'Автор', field: 'author', align: 'left', sortable: true, headerStyle: 'width: 20%' },
+  { name: 'genre', label: 'Жанр', field: 'genre', align: 'left', sortable: true, headerStyle: 'width: 16%' },
+  { name: 'year', label: 'Год', field: 'year', align: 'center', sortable: true, headerStyle: 'width: 8%' },
+  { name: 'status', label: 'Статус', field: 'status', align: 'center', headerStyle: 'width: 14%' },
+  { name: 'actions', label: '', field: 'actions', align: 'right', headerStyle: 'width: 120px' },
 ]
 
 const search = ref('')
-const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
+const pagination = ref({ sortBy: 'title', descending: false, rowsPerPage: 10 })
+
+const sortOptions = [
+  { label: 'По названию', value: 'title' },
+  { label: 'По автору', value: 'author' },
+  { label: 'По году', value: 'year' },
+]
+
+function changeSort(field) {
+  pagination.value = { ...pagination.value, sortBy: field }
+}
+
+function toggleSortDirection() {
+  pagination.value = { ...pagination.value, descending: !pagination.value.descending }
+}
 </script>
 
 <template>
@@ -72,14 +86,39 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
       no-results-label="Ничего не найдено"
       flat
       bordered
+      table-style="table-layout: fixed"
+      wrap-cells
     >
       <template #top-right>
-        <div class="row q-gutter-sm">
+        <div class="row items-center q-gutter-sm">
           <q-input v-model="search" dense outlined debounce="300" placeholder="Поиск">
             <template #append>
               <q-icon name="search" />
             </template>
           </q-input>
+
+          <template v-if="$q.screen.lt.md">
+            <q-select
+              :model-value="pagination.sortBy"
+              :options="sortOptions"
+              emit-value
+              map-options
+              dense
+              outlined
+              label="Сортировка"
+              style="min-width: 150px"
+              @update:model-value="changeSort"
+            />
+            <q-btn
+              flat
+              round
+              dense
+              :icon="pagination.descending ? 'arrow_downward' : 'arrow_upward'"
+              aria-label="Направление сортировки"
+              @click="toggleSortDirection"
+            />
+          </template>
+
           <q-btn
             color="primary"
             icon="add"
@@ -141,11 +180,12 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
         </div>
       </template>
     </q-table>
+
     <BookDialog
       v-model="dialogOpen"
       :book="editingBook"
       :saving="saving"
       @save="saveBook"
     />
-</q-page>
+  </q-page>
 </template>
