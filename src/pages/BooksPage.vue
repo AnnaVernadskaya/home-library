@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useBooksStore } from '@/stores/books'
 import BookStatusBadge from '@/components/BookStatusBadge.vue'
@@ -8,10 +8,20 @@ import { useQuasar } from 'quasar'
 import BookDialog from '@/components/BookDialog.vue'
 import BookCard from '@/components/BookCard.vue'
 import catalogCat from '@/assets/catalog-cat.png'
+import { BOOK_STATUSES } from '@/constants'
 
 const booksStore = useBooksStore()
 const { books, loading, saving } = storeToRefs(booksStore)
 const { confirmDelete } = useConfirmDelete()
+
+const statusTab = ref('all')
+
+const filteredBooks = computed(() => {
+  if (statusTab.value === 'all') {
+    return books.value
+  }
+  return books.value.filter((book) => book.status === statusTab.value)
+})
 
 const $q = useQuasar()
 
@@ -124,8 +134,25 @@ function toggleSortDirection() {
       </div>
     </div>
 
+    <q-tabs
+      v-model="statusTab"
+      align="left"
+      no-caps
+      active-color="primary"
+      indicator-color="primary"
+      class="q-mb-md"
+    >
+      <q-tab name="all" label="Все" />
+      <q-tab
+        v-for="status in BOOK_STATUSES"
+        :key="status.value"
+        :name="status.value"
+        :label="status.label"
+      />
+    </q-tabs>
+
     <q-table
-      :rows="books"
+      :rows="filteredBooks"
       :columns="columns"
       row-key="id"
       :loading="loading"
