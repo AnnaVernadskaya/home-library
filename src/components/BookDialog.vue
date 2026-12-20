@@ -13,6 +13,10 @@ const emit = defineEmits(['save'])
 
 const currentYear = new Date().getFullYear()
 const today = new Date().toISOString().slice(0, 10)
+const statusOptions = BOOK_STATUSES.map((status) => ({
+  value: status.value,
+  label: status.label,
+}))
 
 function emptyForm() {
   return {
@@ -120,7 +124,8 @@ function onSubmit() {
             <div class="text-subtitle2 q-mb-xs">Статус</div>
             <q-option-group
               v-model="form.status"
-              :options="BOOK_STATUSES"
+              :options="statusOptions"
+              color="secondary"
               inline
               :disable="saving"
             />
