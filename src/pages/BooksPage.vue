@@ -6,6 +6,7 @@ import BookStatusBadge from '@/components/BookStatusBadge.vue'
 import { useConfirmDelete } from '@/composables/useConfirmDelete'
 import { useQuasar } from 'quasar'
 import BookDialog from '@/components/BookDialog.vue'
+import BookCard from '@/components/BookCard.vue'
 
 const booksStore = useBooksStore()
 const { books, loading, saving } = storeToRefs(booksStore)
@@ -63,6 +64,7 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
       :columns="columns"
       row-key="id"
       :loading="loading"
+      :grid="$q.screen.lt.md"
       :filter="search"
       v-model:pagination="pagination"
       :rows-per-page-options="[10, 20, 0]"
@@ -126,6 +128,16 @@ const pagination = ref({ sortBy: 'title', rowsPerPage: 10 })
             @click="confirmDelete(props.row)"
           />
         </q-td>
+      </template>
+            <template #item="props">
+        <div class="col-12 col-sm-6 q-pa-xs">
+          <BookCard
+            :book="props.row"
+            :disabled="saving"
+            @edit="openEditDialog"
+            @delete="confirmDelete"
+          />
+        </div>
       </template>
     </q-table>
     <BookDialog
